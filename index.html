@@ -1,0 +1,85 @@
+---
+layout: default
+title: Home
+description: Shared learning notes, mental models, and practical study guides.
+---
+<section class="hero">
+  <div class="container hero-inner">
+    <h1 class="hero-title">Shared notes for curious builders.</h1>
+    <p class="hero-subtitle">
+      A lightweight learning commons where we document mental models, worked examples,
+      and practical study guides—written clearly so the next person learns faster.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ '/guides/' | relative_url }}" class="btn-primary">Explore Study Guides</a>
+      <a href="{{ '/contribute/' | relative_url }}" class="btn-secondary">Share a Learning Note</a>
+    </div>
+  </div>
+</section>
+
+{% if site.guides.size > 0 %}
+<section class="container section-block">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">Evergreen Study Guides</h2>
+      <p class="section-subtitle">Structured, multi-part references maintained over time.</p>
+    </div>
+    <a href="{{ '/guides/' | relative_url }}" class="section-link">All guides &rarr;</a>
+  </div>
+
+  <div class="guides-grid">
+    {% for guide in site.guides limit:3 %}
+    <a class="guide-card" href="{{ guide.url | relative_url }}">
+      <div class="guide-card-top">
+        <span class="meta-topic">{{ guide.topic | default: 'Guide' }}</span>
+        <span class="meta-time">{{ guide.reading_time | default: '10 min' }}</span>
+      </div>
+      <h3 class="guide-card-title">{{ guide.title }}</h3>
+      <p class="guide-card-summary">{{ guide.summary | default: guide.excerpt | strip_html | truncate: 130 }}</p>
+      <span class="guide-card-cta">Read guide &rarr;</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="container section-block" id="notes-feed">
+  <div class="section-header">
+    <div>
+      <h2 class="section-title">Recent Learning Notes</h2>
+      <p class="section-subtitle">Filter by topic or level, or press <kbd class="kbd-inline">/</kbd> to search everything.</p>
+    </div>
+    <span id="notes-count" class="notes-count">{{ site.posts.size }} notes</span>
+  </div>
+
+  {% assign all_topics = site.posts | map: "topic" | compact | uniq | sort %}
+  <div class="filter-bar" role="region" aria-label="Filter learning notes">
+    <div class="filter-pills" id="topic-filters">
+      <button type="button" class="filter-pill is-active" data-filter-topic="all">All topics</button>
+      {% for topic in all_topics %}
+      <button type="button" class="filter-pill" data-filter-topic="{{ topic | slugify }}">{{ topic }}</button>
+      {% endfor %}
+    </div>
+
+    <div class="filter-select-wrap">
+      <label for="difficulty-filter" class="sr-only">Filter by difficulty</label>
+      <select id="difficulty-filter" class="filter-select">
+        <option value="all">All levels</option>
+        <option value="beginner">Beginner</option>
+        <option value="intermediate">Intermediate</option>
+        <option value="deep-dive">Deep Dive</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="notes-grid" class="notes-grid">
+    {% for post in site.posts %}
+      {% include note-card.html post=post %}
+    {% endfor %}
+  </div>
+
+  <div id="notes-empty" class="empty-state" hidden>
+    <p>No learning notes match this filter yet.</p>
+    <button type="button" id="reset-filters-btn" class="btn-secondary">Reset filters</button>
+  </div>
+</section>

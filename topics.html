@@ -1,0 +1,52 @@
+---
+layout: page
+title: Topics & Tags
+permalink: /topics/
+description: Browse all shared learning notes organized by subject area and tag.
+---
+{% assign topics_grouped = site.posts | group_by: "topic" | sort: "name" %}
+
+<div class="topics-overview">
+  {% for group in topics_grouped %}
+  <a class="topic-jump-chip" href="#{{ group.name | default: 'General' | slugify }}">
+    <span>{{ group.name | default: 'General' }}</span>
+    <span class="topic-count">{{ group.items.size }}</span>
+  </a>
+  {% endfor %}
+</div>
+
+<div class="topics-sections">
+  {% for group in topics_grouped %}
+  <section class="topic-section" id="{{ group.name | default: 'General' | slugify }}">
+    <div class="topic-section-header">
+      <h2>{{ group.name | default: 'General' }}</h2>
+      <span class="notes-count">{{ group.items.size }} {% if group.items.size == 1 %}note{% else %}notes{% endif %}</span>
+    </div>
+
+    <ul class="topic-list">
+      {% for post in group.items %}
+      <li class="topic-list-item">
+        <a href="{{ post.url | relative_url }}" class="topic-item-link">
+          <span class="topic-item-title">{{ post.title }}</span>
+          <span class="topic-item-meta">{{ post.difficulty | default: 'Intermediate' }} · {{ post.reading_time | default: '5 min' }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>
+
+{% assign all_tags = site.tags | sort %}
+{% if all_tags.size > 0 %}
+<section class="tags-directory">
+  <h2>All Tags</h2>
+  <div class="tags-cloud">
+    {% for tag in all_tags %}
+    <span id="tag-{{ tag[0] | slugify }}" class="tag-pill">
+      #{{ tag[0] }} <span class="tag-pill-count">{{ tag[1].size }}</span>
+    </span>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}

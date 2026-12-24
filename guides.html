@@ -1,0 +1,22 @@
+---
+layout: page
+title: Study Guides
+permalink: /guides/
+description: Evergreen, structured learning paths and reference guides curated from shared notes.
+---
+<div class="guides-grid guides-grid-wide">
+  {% for guide in site.guides %}
+  <a class="guide-card" href="{{ guide.url | relative_url }}">
+    <div class="guide-card-top">
+      <span class="meta-topic">{{ guide.topic | default: 'Guide' }}</span>
+      <span class="meta-difficulty">{{ guide.difficulty | default: 'Foundational' }}</span>
+    </div>
+    <h2 class="guide-card-title">{{ guide.title }}</h2>
+    <p class="guide-card-summary">{{ guide.summary | default: guide.excerpt | strip_html | truncate: 160 }}</p>
+    <div class="guide-card-meta-row">
+      <span>{{ guide.reading_time | default: '10 min read' }}</span>
+      <span class="guide-card-cta">Read guide &rarr;</span>
+    </div>
+  </a>
+  {% endfor %}
+</div>

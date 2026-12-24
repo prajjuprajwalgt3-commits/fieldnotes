@@ -1,0 +1,30 @@
+<article class="note-card"
+  data-topic="{{ post.topic | default: 'General' | slugify }}"
+  data-difficulty="{{ post.difficulty | default: 'Intermediate' | slugify }}">
+  <div class="note-card-meta">
+    <span class="meta-topic">{{ post.topic | default: 'General' }}</span>
+    <span class="meta-sep" aria-hidden="true">·</span>
+    <span class="meta-difficulty">{{ post.difficulty | default: 'Intermediate' }}</span>
+    <span class="meta-sep" aria-hidden="true">·</span>
+    <span class="meta-time">{{ post.reading_time | default: '5 min' }}</span>
+  </div>
+
+  <h3 class="note-card-title">
+    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+  </h3>
+
+  <p class="note-card-summary">
+    {{ post.summary | default: post.excerpt | strip_html | truncate: 155 }}
+  </p>
+
+  <div class="note-card-footer">
+    <time datetime="{{ post.date | date_to_xmlschema }}" class="note-date">{{ post.date | date: "%b %-d, %Y" }}</time>
+    {% if post.tags.size > 0 %}
+    <div class="note-tags">
+      {% for tag in post.tags limit:3 %}
+      <span class="tag-chip">#{{ tag }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</article>

@@ -1,0 +1,93 @@
+---
+layout: default
+---
+<article class="container article-shell">
+  <header class="article-header">
+    <div class="article-breadcrumb">
+      <a href="{{ '/' | relative_url }}">Notes</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ '/topics/' | relative_url }}#{{ page.topic | default: 'General' | slugify }}">{{ page.topic | default: 'General' }}</a>
+    </div>
+
+    <h1 class="article-title">{{ page.title }}</h1>
+
+    {% if page.summary %}
+    <p class="article-lead">{{ page.summary }}</p>
+    {% endif %}
+
+    <div class="article-meta">
+      <span>By <strong>{{ page.author | default: 'Learning Commons' }}</strong></span>
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <span class="badge-level">{{ page.difficulty | default: 'Intermediate' }}</span>
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <span>{{ page.reading_time | default: '5 min read' }}</span>
+    </div>
+  </header>
+
+  <div class="article-layout">
+    <div class="article-main">
+      {% if page.takeaways and page.takeaways.size > 0 %}
+      <aside class="takeaways-box" aria-label="Key takeaways">
+        <div class="takeaways-heading">Key Takeaways</div>
+        <ul>
+          {% for item in page.takeaways %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </aside>
+      {% endif %}
+
+      <div id="article-prose" class="prose">
+        {{ content }}
+      </div>
+
+      {% if page.tags.size > 0 %}
+      <div class="article-tags">
+        <span class="tags-label">Tagged:</span>
+        {% for tag in page.tags %}
+        <a href="{{ '/topics/' | relative_url }}#tag-{{ tag | slugify }}" class="tag-chip">#{{ tag }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <nav class="post-pagination" aria-label="Adjacent learning notes">
+        {% if page.previous.url %}
+        <a class="pagination-link pagination-prev" href="{{ page.previous.url | relative_url }}">
+          <span class="pagination-label">Previous Note</span>
+          <span class="pagination-title">{{ page.previous.title }}</span>
+        </a>
+        {% else %}
+        <div></div>
+        {% endif %}
+
+        {% if page.next.url %}
+        <a class="pagination-link pagination-next" href="{{ page.next.url | relative_url }}">
+          <span class="pagination-label">Next Note</span>
+          <span class="pagination-title">{{ page.next.title }}</span>
+        </a>
+        {% endif %}
+      </nav>
+    </div>
+
+    <aside class="article-sidebar" aria-label="Article outline and actions">
+      <div class="sidebar-sticky">
+        <div id="toc-panel" class="toc-panel" hidden>
+          <div class="toc-heading">On this page</div>
+          <nav id="toc-list" class="toc-list" aria-label="Table of contents"></nav>
+        </div>
+
+        <div class="share-panel">
+          <button type="button" id="copy-link-btn" class="btn-secondary full-width">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <span id="copy-link-label">Copy note link</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</article>

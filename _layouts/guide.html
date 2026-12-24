@@ -1,0 +1,66 @@
+---
+layout: default
+---
+<article class="container article-shell">
+  <header class="article-header">
+    <div class="article-breadcrumb">
+      <a href="{{ '/guides/' | relative_url }}">Study Guides</a>
+      <span aria-hidden="true">/</span>
+      <span>{{ page.topic | default: 'Guide' }}</span>
+    </div>
+
+    <h1 class="article-title">{{ page.title }}</h1>
+
+    {% if page.summary %}
+    <p class="article-lead">{{ page.summary }}</p>
+    {% endif %}
+
+    <div class="article-meta">
+      <span class="badge-level">{{ page.difficulty | default: 'Foundational' }}</span>
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <span>{{ page.reading_time | default: '10 min read' }}</span>
+      {% if page.prerequisites %}
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <span>Prerequisites: {{ page.prerequisites }}</span>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="article-layout">
+    <div class="article-main">
+      {% if page.takeaways and page.takeaways.size > 0 %}
+      <aside class="takeaways-box" aria-label="What you will learn">
+        <div class="takeaways-heading">What You Will Learn</div>
+        <ul>
+          {% for item in page.takeaways %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+      </aside>
+      {% endif %}
+
+      <div id="article-prose" class="prose">
+        {{ content }}
+      </div>
+    </div>
+
+    <aside class="article-sidebar" aria-label="Guide outline">
+      <div class="sidebar-sticky">
+        <div id="toc-panel" class="toc-panel" hidden>
+          <div class="toc-heading">Guide Outline</div>
+          <nav id="toc-list" class="toc-list" aria-label="Table of contents"></nav>
+        </div>
+
+        <div class="share-panel">
+          <button type="button" id="copy-link-btn" class="btn-secondary full-width">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+            </svg>
+            <span id="copy-link-label">Copy guide link</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</article>

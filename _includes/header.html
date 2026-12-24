@@ -1,0 +1,51 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="{{ '/' | relative_url }}">
+      <span class="brand-mark" aria-hidden="true">fn</span>
+      <span class="brand-text">{{ site.title }}</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="{{ '/' | relative_url }}" class="nav-link {% if page.url == '/' %}is-active{% endif %}">Notes</a>
+      <a href="{{ '/guides/' | relative_url }}" class="nav-link {% if page.url contains '/guides' %}is-active{% endif %}">Guides</a>
+      <a href="{{ '/topics/' | relative_url }}" class="nav-link {% if page.url contains '/topics' %}is-active{% endif %}">Topics</a>
+      <a href="{{ '/contribute/' | relative_url }}" class="nav-link {% if page.url contains '/contribute' %}is-active{% endif %}">Contribute</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" id="search-open-btn" class="icon-btn search-trigger" aria-label="Search learning notes">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <span class="search-trigger-label">Search</span>
+        <kbd class="kbd-hint">/</kbd>
+      </button>
+
+      <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="Toggle color theme" title="Toggle light or dark theme">
+        <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+
+      <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+    <a href="{{ '/' | relative_url }}" class="mobile-nav-link">Notes</a>
+    <a href="{{ '/guides/' | relative_url }}" class="mobile-nav-link">Guides</a>
+    <a href="{{ '/topics/' | relative_url }}" class="mobile-nav-link">Topics</a>
+    <a href="{{ '/contribute/' | relative_url }}" class="mobile-nav-link">Contribute</a>
+  </nav>
+</header>
